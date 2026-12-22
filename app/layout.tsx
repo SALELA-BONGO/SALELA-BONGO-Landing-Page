@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
+import { UNLAYERED_CSS_SCRIPT } from "@/lib/unlayeredCss";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -90,6 +91,8 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}>
+        {/* Old phones only: without it they show the page with almost no styling (lib/unlayeredCss). */}
+        <script dangerouslySetInnerHTML={{ __html: UNLAYERED_CSS_SCRIPT }} />
         {children}
         <Analytics />
       </body>
